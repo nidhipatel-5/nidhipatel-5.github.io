@@ -146,6 +146,9 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 @keyframes sweep{from{left:-45%}70%,to{left:115%}}
 @keyframes spark{from{transform:scale(.7);opacity:.5}to{transform:scale(1.05);opacity:1}}}
 @media (prefers-reduced-motion:reduce){.tiles a,.tiles a:hover{transition:none;transform:none}}
+/* filled clouds */
+.puff{opacity:1;fill:#cdeafa;transition:fill .3s}
+.cloud:is(:hover,:focus-visible,:active) .puff{opacity:1;fill:#a9daf6}
 
 </style>
 </head>
