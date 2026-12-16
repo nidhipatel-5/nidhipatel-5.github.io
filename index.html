@@ -109,6 +109,7 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 @media (max-width:860px){.top,.item,.jobs{grid-template-columns:minmax(0,1fr)}.kit>div,.kit>div:nth-child(n+4){grid-column:span 6}.flow{grid-template-columns:1fr 1fr}.bar{height:auto;flex-direction:column;align-items:stretch;gap:0;padding:10px 0 6px}.name{padding:0 16px}.bar nav{overflow-x:auto;padding:4px 10px;scrollbar-width:none}html{scroll-padding-top:108px}}
 @media (max-width:480px){.bar nav{justify-content:space-between;gap:0;padding:4px 8px}.bar nav a{padding:8px 8px;font-size:14px}.bar nav a::before{display:none}}
 @media (max-width:420px){.stats{grid-template-columns:1fr}.stats div{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}.tiles a{min-height:96px}.tiles b{font-size:14px}}
+.end .email{font-weight:600;font-size:18px;color:var(--ink);margin-top:20px;user-select:all}
 
 </style>
 </head>
@@ -125,8 +126,8 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 <p class="kind">Electrical + Computer Engineering · UT Austin</p>
 <h1>I build <em style="color:#b23a63">robots</em>, <em style="color:#236c99">firmware</em>, and <em style="color:#3a7a3f">medical devices</em>.</h1>
 <p class="sub">Hi, I’m Nidhi. I design the circuits, write the code that runs them, and test until it all works. I’m looking for a full-time role in robotics, embedded systems, or hardware, starting after I graduate in May 2027.</p>
-<div class="cta"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="https://linkedin.com/in/nidhiipatell" target="_blank" rel="noreferrer">LinkedIn</a><a class="btn" href="mailto:nidpat255@gmail.com">Email me</a></div>
-<dl class="facts"><div><dt>Interned at</dt><dd>Alcon + ClearCam</dd></div><div><dt>GPA</dt><dd>3.8</dd></div><div><dt>Based in</dt><dd>Austin, TX</dd></div></dl>
+<div class="cta"><a class="btn solid" href="#projects">See my projects</a></div>
+<dl class="facts"><div><dt>Based in</dt><dd>Austin, TX</dd></div></dl>
 </div>
 <nav class="tiles" aria-label="Jump to a project"><a href="#robot" style="--c:#f0a0b9;--t:#b23a63"><span>Robotics</span><b>6-DOF Robot</b></a><a href="#helmet" style="--c:#f4cf72;--t:#8a5f00"><span>Embedded AI</span><b>Iron Man Helmet</b></a><a href="#pulsemate" style="--c:#cdaade;--t:#80489b"><span>Wearable</span><b>PulseMate</b></a><a href="#mspm0" style="--c:#a5d19a;--t:#3a7a3f"><span>Firmware</span><b>TI MSPM0</b></a><a href="#realcool" style="--c:#f5b59b;--t:#a94a24"><span>Research</span><b>RealCool</b></a><a href="#trinity" style="--c:#93c6e6;--t:#236c99"><span>Research</span><b>Trinity Tube</b></a></nav>
 </section>
@@ -195,7 +196,7 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 <ul class="points"><li><b>Control:</b> migrated the controller to an ESP32 running closed-loop PID on thermocouple feedback.</li><li><b>Safety:</b> wrote a finite state machine that handles faults and cuts the relay and pump near 37°C.</li><li><b>Validation:</b> ran repeated heating experiments and fixed sensor noise and timing problems.</li></ul>
 <div class="stats"><div><strong>0.5°C</strong><span>regulation</span></div><div><strong>~30%</strong><span>faster response</span></div><div><strong>37°C</strong><span>automatic cutoff</span></div></div>
 <ul class="chips"><li>ESP32</li><li>MAX31856</li><li>Thermocouple</li><li>PID</li><li>Finite state machine</li><li>Relay + pump</li><li>Python</li><li>React</li></ul>
-<p class="note">Animation: a simplified concept simulation, not recorded data or the exact hardware.</p>
+
 </div></article>
 <!-- Trinity Tube -->
 <article class="item stop" id="trinity" data-name="Trinity Tube" style="--c:#93c6e6;--t:#236c99">
@@ -207,7 +208,7 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 <ul class="points"><li><b>Firmware:</b> embedded C that samples ECG and pressure in real time with digital filtering.</li><li><b>Electronics:</b> designed PCB schematics for the ECG and pressure circuits, then brought up the boards.</li><li><b>Testing:</b> traced signal noise and communication failures to their root cause.</li></ul>
 <div class="stats"><div><strong>8+</strong><span>prototypes</span></div><div><strong>250+ Hz</strong><span>ECG sampling</span></div><div><strong>2</strong><span>Millar MEMS sensors</span></div></div>
 <ul class="chips"><li>Embedded C</li><li>ADC + DMA</li><li>UART / SPI / I²C</li><li>PCB design</li><li>Oscilloscope</li><li>Logic analyzer</li><li>DAQ</li></ul>
-<p class="note">Animation: a simplified concept simulation, not recorded data or the exact hardware.</p>
+
 </div></article>
 </section>
 
@@ -223,7 +224,7 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 <div class="kit"><div style="--c:#f0a0b9;--t:#b23a63"><h3>Controllers</h3><ul class="chips"><li>ESP32</li><li>TI MSPM0G3507</li><li>Arduino Nano Every</li><li>Raspberry Pi</li></ul></div><div style="--c:#93c6e6;--t:#236c99"><h3>Sensors</h3><ul class="chips"><li>Thermocouple + MAX31856</li><li>MAX30102</li><li>Millar MEMS pressure</li><li>ECG</li><li>HC-SR04</li><li>IMX708 camera</li></ul></div><div style="--c:#cdaade;--t:#80489b"><h3>Robotics + control</h3><ul class="chips"><li>ROS 2</li><li>PID</li><li>Finite state machines</li><li>Inverse kinematics</li><li>Servo control</li><li>OpenCV</li></ul></div><div style="--c:#a5d19a;--t:#3a7a3f"><h3>Code</h3><ul class="chips"><li>C / C++</li><li>Python</li><li>Assembly</li><li>Linux</li><li>React</li><li>MATLAB</li></ul></div><div style="--c:#f4cf72;--t:#8a5f00"><h3>Bench</h3><ul class="chips"><li>PCB design</li><li>Board bring-up</li><li>Oscilloscopes</li><li>Logic analyzers</li><li>DAQ</li><li>UART / SPI / I²C</li></ul></div></div></section>
 
 <!-- ===== CONTACT ===== -->
-<section id="contact" class="stop" data-name="Contact"><div class="end"><h2>Let’s talk</h2><p>I’m graduating in May 2027 and looking for full-time roles in robotics, embedded systems, and hardware.</p><div class="cta"><a class="btn solid" href="mailto:nidpat255@gmail.com">nidpat255@gmail.com</a><a class="btn" href="https://linkedin.com/in/nidhiipatell" target="_blank" rel="noreferrer">LinkedIn</a></div><p class="note">Outside of engineering: running, bouldering, creative writing, and upcycling.</p></div></section>
+<section id="contact" class="stop" data-name="Contact"><div class="end"><h2>Let’s talk</h2><p>I’m graduating in May 2027 and looking for full-time roles in robotics, embedded systems, and hardware.</p><p class="email">nidpat255@gmail.com</p></div></section>
 </main>
 <button class="next" type="button"><span>Next</span><b>6-DOF Robot</b><i aria-hidden="true">↓</i></button>
 <script>
