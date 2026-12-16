@@ -134,6 +134,18 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 @media (prefers-reduced-motion:reduce){.cloud,.cloud:hover{transition:none;transform:none}}
 @media (max-width:1060px){.see{flex-direction:column;align-items:flex-start}}
 @media (max-width:480px){.clouds{width:100%;gap:6px}.cloud{flex:1;width:auto;min-width:0}.cloud b{font-size:14px}}
+/* project tile glisten */
+.tiles a{position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.tiles a:is(:hover,:focus-visible,:active){transform:translateY(-4px);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 70%,transparent)}
+.tiles a::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:38%;background:linear-gradient(90deg,#fff0,#ffffffb8,#fff0);transform:skewX(-18deg);opacity:0;pointer-events:none}
+.tiles a::before{content:"";position:absolute;top:10px;right:12px;width:46px;height:40px;opacity:0;pointer-events:none;transition:opacity .3s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 40' fill='%23fff'%3E%3Cpath d='M30 2C31 12 33 14 43 15C33 16 31 18 30 28C29 18 27 16 17 15C27 14 29 12 30 2Z'/%3E%3Cpath d='M10 20C10.600 26 12 27 18 28C12 29 10.600 30 10 36C9.400 30 8 29 2 28C8 27 9.400 26 10 20Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.tiles a:is(:hover,:focus-visible,:active)::before{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.tiles a:is(:hover,:focus-visible,:active)::after{opacity:1;animation:sweep 1.5s ease-in-out infinite}
+.tiles a:is(:hover,:focus-visible,:active)::before{animation:spark 1.3s ease-in-out infinite alternate}
+@keyframes sweep{from{left:-45%}70%,to{left:115%}}
+@keyframes spark{from{transform:scale(.7);opacity:.5}to{transform:scale(1.05);opacity:1}}}
+@media (prefers-reduced-motion:reduce){.tiles a,.tiles a:hover{transition:none;transform:none}}
 
 </style>
 </head>
