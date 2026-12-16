@@ -110,6 +110,30 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 @media (max-width:480px){.bar nav{justify-content:space-between;gap:0;padding:4px 8px}.bar nav a{padding:8px 8px;font-size:14px}.bar nav a::before{display:none}}
 @media (max-width:420px){.stats{grid-template-columns:1fr}.stats div{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}.tiles a{min-height:96px}.tiles b{font-size:14px}}
 .end .email{font-weight:600;font-size:18px;color:var(--ink);margin-top:20px;user-select:all}
+/* cloud buttons */
+.see{display:flex;align-items:center;gap:6px 14px;margin-top:22px}
+.see>span{font:600 15px Unbounded,sans-serif;white-space:nowrap}
+.clouds{display:flex;gap:8px}
+.cloud{position:relative;display:block;width:146px;color:#236c99;transition:transform .3s}
+.cloud svg{display:block;width:100%;overflow:visible;transition:filter .3s}
+.cloud b{position:absolute;left:0;right:0;top:59%;transform:translateY(-50%);text-align:center;font-weight:600;font-size:15.5px}
+.puff{fill:#bfe2f7;opacity:0;transition:opacity .3s}
+.edge{fill:none;stroke:#4a9cd0;stroke-width:2.6;stroke-linejoin:round}
+.shine{transform:skewX(-18deg);opacity:0}
+.stars path{fill:#4a9cd0;transform:scale(0);transition:transform .35s}
+.cloud:is(:hover,:focus-visible,:active){transform:translateY(-4px)}
+.cloud:is(:hover,:focus-visible,:active) svg{filter:drop-shadow(0 6px 12px #4a9cd05c)}
+.cloud:is(:hover,:focus-visible,:active) .puff{opacity:.75}
+.cloud:is(:hover,:focus-visible,:active) .stars path{transform:scale(1)}
+@media (prefers-reduced-motion:no-preference){
+.cloud:is(:hover,:focus-visible,:active) .shine{opacity:.95;animation:glisten 1.5s ease-in-out infinite}
+.cloud:is(:hover,:focus-visible,:active) .stars path{animation:twinkle 1.3s ease-in-out infinite alternate}
+.cloud .stars g:nth-child(2) path{animation-delay:.35s!important}.cloud .stars g:nth-child(3) path{animation-delay:.7s!important}
+@keyframes glisten{from{transform:translateX(0) skewX(-18deg)}70%,to{transform:translateX(300px) skewX(-18deg)}}
+@keyframes twinkle{from{transform:scale(.45)}to{transform:scale(1.1)}}}
+@media (prefers-reduced-motion:reduce){.cloud,.cloud:hover{transition:none;transform:none}}
+@media (max-width:1060px){.see{flex-direction:column;align-items:flex-start}}
+@media (max-width:480px){.clouds{width:100%;gap:6px}.cloud{flex:1;width:auto;min-width:0}.cloud b{font-size:14px}}
 
 </style>
 </head>
@@ -126,8 +150,7 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 <p class="kind">Electrical + Computer Engineering · UT Austin</p>
 <h1>I build <em style="color:#b23a63">robots</em>, <em style="color:#236c99">firmware</em>, and <em style="color:#3a7a3f">medical devices</em>.</h1>
 <p class="sub">Hi, I’m Nidhi. I design the circuits, write the code that runs them, and test until it all works. I’m looking for a full-time role in robotics, embedded systems, or hardware, starting after I graduate in May 2027.</p>
-<div class="cta"><a class="btn solid" href="#projects">See my projects</a></div>
-<dl class="facts"><div><dt>Based in</dt><dd>Austin, TX</dd></div></dl>
+<div class="see"><span>See my:</span><div class="clouds"><a class="cloud" href="#projects"><svg viewBox="0 0 180 92" aria-hidden="true"><defs><clipPath id="cl-projects"><path d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/></clipPath><linearGradient id="sh-projects"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="puff" d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/><g clip-path="url(#cl-projects)"><rect class="shine" x="-70" y="-20" width="60" height="140" fill="url(#sh-projects)"/></g><path class="edge" d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/><g class="stars"><g transform="translate(152 22)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g><g transform="translate(26 30) scale(.7)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g><g transform="translate(168 78) scale(.6)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g></g></svg><b>Projects</b></a><a class="cloud" href="#research"><svg viewBox="0 0 180 92" aria-hidden="true"><defs><clipPath id="cl-research"><path d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/></clipPath><linearGradient id="sh-research"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="puff" d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/><g clip-path="url(#cl-research)"><rect class="shine" x="-70" y="-20" width="60" height="140" fill="url(#sh-research)"/></g><path class="edge" d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/><g class="stars"><g transform="translate(152 22)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g><g transform="translate(26 30) scale(.7)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g><g transform="translate(168 78) scale(.6)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g></g></svg><b>Research</b></a><a class="cloud" href="#experience"><svg viewBox="0 0 180 92" aria-hidden="true"><defs><clipPath id="cl-experience"><path d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/></clipPath><linearGradient id="sh-experience"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="puff" d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/><g clip-path="url(#cl-experience)"><rect class="shine" x="-70" y="-20" width="60" height="140" fill="url(#sh-experience)"/></g><path class="edge" d="M38 84C18 84 8 72 10 58C12 46 22 39 34 40C36 24 50 14 66 18C74 6 96 4 108 16C124 8 144 18 145 36C160 36 171 46 170 60C169 75 158 84 142 84Z"/><g class="stars"><g transform="translate(152 22)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g><g transform="translate(26 30) scale(.7)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g><g transform="translate(168 78) scale(.6)"><path d="M0-9C1-2 2-1 9 0C2 1 1 2 0 9C-1 2-2 1-9 0C-2-1-1-2 0-9Z"/></g></g></svg><b>Experience</b></a></div></div>
 </div>
 <nav class="tiles" aria-label="Jump to a project"><a href="#robot" style="--c:#f0a0b9;--t:#b23a63"><span>Robotics</span><b>6-DOF Robot</b></a><a href="#helmet" style="--c:#f4cf72;--t:#8a5f00"><span>Embedded AI</span><b>Iron Man Helmet</b></a><a href="#pulsemate" style="--c:#cdaade;--t:#80489b"><span>Wearable</span><b>PulseMate</b></a><a href="#mspm0" style="--c:#a5d19a;--t:#3a7a3f"><span>Firmware</span><b>TI MSPM0</b></a><a href="#realcool" style="--c:#f5b59b;--t:#a94a24"><span>Research</span><b>RealCool</b></a><a href="#trinity" style="--c:#93c6e6;--t:#236c99"><span>Research</span><b>Trinity Tube</b></a></nav>
 </section>
