@@ -101,8 +101,6 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 .kit h3{font-size:14.5px;color:var(--t);margin-bottom:12px}
 .end{text-align:center;padding:64px 20px 110px}.end>p:not(.note){color:var(--soft);max-width:48ch;margin:12px auto 0}.end .cta{justify-content:center}.end .note{margin-top:34px}
 /* next button */
-.next{position:fixed;right:clamp(14px,2.5vw,30px);bottom:22px;z-index:9;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid #d9c8d8;border-radius:99px;background:#fff;color:var(--ink);font:400 14.5px Figtree,sans-serif;cursor:pointer;box-shadow:0 8px 24px #8a5c8a2e}
-.next i{font-style:normal;color:#80489b}.next:hover{border-color:#80489b}.next[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){.sky i{animation:drift 26s ease-in-out infinite alternate}.sky i:nth-child(2){animation-duration:34s}@keyframes drift{to{transform:translate(4vw,3vh)}}
 .j3{transform-origin:262px 104px;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -159,6 +157,33 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 @keyframes glint{from{transform:translateX(0) skewX(-18deg)}70%,to{transform:translateX(420px) skewX(-18deg)}}}
 @media (prefers-reduced-motion:reduce){.piece,.piece:hover{transition:none;transform:none}}
 @media (max-width:480px){.piece b{font-size:12.5px}.piece span{font-size:12px}}
+.frame.clip>video{position:static;opacity:1}
+.tag.cap{z-index:1}
+/* robot video carousel */
+.car{aspect-ratio:1.2;background:#e7eaee}
+.car .slide{position:absolute;inset:8px;border-radius:7px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;background:#e7eaee}
+.car .slide.on{opacity:1;visibility:visible}
+.car .slide video{position:static;width:100%;height:100%;object-fit:contain;opacity:1;background:#e7eaee}
+.car .tag{left:10px;bottom:10px}
+.arr.prev{left:16px}.arr.nxt{right:16px}
+.count{position:absolute;right:16px;top:16px;z-index:2;background:#fff;border-radius:99px;padding:3px 10px;font:400 12.5px "DM Mono",monospace;color:var(--soft)}
+.car.one .arr,.car.one .count{display:none}
+
+/* dreamy buttons: pastel gradient, white rim, shimmer on hover */
+.arr,.next{background:linear-gradient(120deg,#ffd9e6,#eadcff 50%,#d3ecfb);border:1.5px solid #fff;color:#6b3d7d;box-shadow:0 6px 18px #b583b84d,inset 0 1px 0 #fff;overflow:hidden;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}
+.arr::after,.next::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,#ffffffd9 50%,transparent 70%);translate:-130% 0;pointer-events:none}
+.arr:is(:hover,:focus-visible),.next:is(:hover,:focus-visible){box-shadow:0 10px 24px #b583b870,0 0 0 4px #ffffff99,inset 0 1px 0 #fff}
+@media (prefers-reduced-motion:no-preference){.arr:is(:hover,:focus-visible)::after,.next:is(:hover,:focus-visible)::after{animation:sheen 1.5s ease-in-out infinite}}
+@keyframes sheen{70%,to{translate:130% 0}}
+.arr{position:absolute;top:50%;translate:0 -50%;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;font:600 22px/1 system-ui,sans-serif}
+.arr span{display:block;margin-top:-3px}
+.arr.prev{left:16px}.arr.nxt{right:16px}
+.arr:is(:hover,:focus-visible){transform:scale(1.1)}
+.next{position:fixed;right:clamp(14px,2.5vw,30px);bottom:22px;z-index:9;display:flex;align-items:center;gap:9px;min-height:46px;padding:0 7px 0 18px;border-radius:99px;font:400 14.5px Figtree,sans-serif}
+.next b{color:#4e2a5e}
+.next i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#b23a63;font-size:15px;box-shadow:0 2px 6px #b583b840}
+.next:is(:hover,:focus-visible){transform:translateY(-3px)}
+.next:hover{border-color:#fff}
 
 </style>
 </head>
@@ -185,7 +210,7 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 <section id="projects"><div class="head"><h2>Projects</h2><p>Things I built, wired, coded, and tested.</p></div>
 <!-- 6-DOF Robot -->
 <article class="item stop" id="robot" data-name="6-DOF Robot" style="--c:#f0a0b9;--t:#b23a63">
-<div class="media"><div class="frame art"><svg viewBox="0 0 480 400" role="img" aria-label="Illustration of a robot arm"><defs><pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#e9b3c5"/></pattern></defs><rect width="480" height="400" fill="#fff4f7"/><rect width="480" height="400" fill="url(#d)"/><rect x="120" y="330" width="130" height="26" rx="8" fill="#6a5a6b"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke="#b23a63" stroke-width="30"><path d="M185 326V258"/></g><g class="j1"><path d="M185 258L150 168" stroke="#f0a0b9" stroke-width="28"/><g class="j2"><path d="M150 168L262 104" stroke="#f0a0b9" stroke-width="24"/><g class="j3"><path d="M262 104L338 148" stroke="#f7c4d3" stroke-width="20"/><rect x="326" y="136" width="62" height="42" rx="9" fill="#4b3f4d" stroke="none" transform="rotate(30 338 148)"/><circle cx="374" cy="176" r="9" fill="#93c6e6" stroke="none"/></g></g></g></g><g fill="#fff" stroke="#b23a63" stroke-width="5"><circle cx="185" cy="318" r="11"/><circle cx="185" cy="258" r="14"/></g></svg><span class="tag">Illustration</span><video data-optional src="robot.mp4" muted loop playsinline preload="metadata" aria-label="6-DOF robot demo"></video></div></div>
+<div class="media"><div class="frame clip car" role="region" aria-label="Robot videos"><div class="slide on"><video src="robot-sim.mp4" muted loop playsinline preload="metadata" aria-label="ROS 2 simulation: the robot arm follows my hand, tracked by camera"></video><span class="tag cap">ROS 2 simulation · hand tracking</span></div><div class="slide"><video src="robot-snap.mp4" muted loop playsinline preload="metadata" aria-label="ROS 2 simulation: the robot arm snaps toward a red target"></video><span class="tag cap">ROS 2 simulation · target snap</span></div><div class="slide solo"><video data-optional src="robot.mp4" muted loop playsinline preload="metadata" aria-label="The real 6-DOF robot moving"></video><span class="tag cap">The real robot</span></div><button class="arr prev" type="button" aria-label="Previous video"><span>‹</span></button><button class="arr nxt" type="button" aria-label="Next video"><span>›</span></button><span class="count"></span></div></div>
 <div class="copy">
 <p class="kind">Personal project · ROS 2 + motor control</p>
 <h3>6-DOF Robot</h3>
@@ -277,19 +302,41 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 </main>
 <button class="next" type="button"><span>Next</span><b>6-DOF Robot</b><i aria-hidden="true">↓</i></button>
 <script>
-// Videos: add robot.mp4 or ironman.mp4 next to this file and they appear on their own.
+// Videos: add robot.mp4 (the real robot) or ironman.mp4 next to this file and they appear on their own.
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const playing = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting }) => {
-  if (isIntersecting && !still) target.play().catch(() => {}); else target.pause();
+  if (isIntersecting && !still && (!target.closest(".slide") || target.closest(".slide.on"))) target.play().catch(() => {}); else target.pause();
 }), { threshold: 0.25 });
+// Video carousels: one video at a time, arrows to switch.
+const cars = [...document.querySelectorAll(".car")].map((car) => {
+  let i = 0;
+  const seen = () => { const r = car.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  const show = (d) => {
+    const slides = [...car.querySelectorAll(".slide")];
+    const n = slides.length;
+    i = ((i + d) % n + n) % n;
+    slides.forEach((s, k) => {
+      const v = s.querySelector("video");
+      s.classList.toggle("on", k === i);
+      if (!v) return;
+      if (k === i) { v.currentTime = 0; if (seen() && !still) v.play().catch(() => {}); } else v.pause();
+    });
+    car.querySelector(".count").textContent = n > 1 ? `${i + 1} / ${n}` : "";
+    car.classList.toggle("one", n < 2);
+  };
+  car.querySelector(".prev").onclick = () => show(-1);
+  car.querySelector(".nxt").onclick = () => show(1);
+  show(0);
+  return { show };
+});
 document.querySelectorAll("video").forEach((v) => {
   const ok = () => v.classList.add("ready");
   const drop = () => {
     const sim = v.closest(".sim");
-    if (sim) { const item = v.closest(".item"); item.querySelector(".note")?.remove(); sim.remove(); } else v.remove();
+    if (sim) { const item = v.closest(".item"); item.querySelector(".note")?.remove(); sim.remove(); } else if (v.closest(".solo")) { v.closest(".solo").remove(); cars.forEach((c) => c.show(0)); } else v.remove();
   };
   if (v.error) return drop();
-  if (v.readyState >= 2) ok(); else v.addEventListener("loadeddata", () => { ok(); v.parentElement.querySelector(".tag")?.remove(); });
+  if (v.readyState >= 2) ok(); else v.addEventListener("loadeddata", () => { ok(); v.parentElement.querySelector(".tag:not(.cap)")?.remove(); });
   v.addEventListener("error", drop);
   if (still) v.controls = true;
   playing.observe(v);
