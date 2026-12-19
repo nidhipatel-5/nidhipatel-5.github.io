@@ -190,6 +190,30 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
 .polaroid figcaption{padding:9px 2px 11px;text-align:center;font:400 13px "DM Mono",monospace;color:var(--soft)}
 .polaroid:hover{rotate:0deg;transform:scale(1.03)}
+/* diagram slide */
+.car .slide.pic{background:#fff}
+.car .slide.pic a{display:block;width:100%;height:100%;cursor:zoom-in}
+.car .slide.pic img{width:100%;height:100%;object-fit:contain;border-radius:0}
+/* build log */
+.log .logintro{margin:0 0 12px;font-size:14.5px;color:var(--soft)}
+.logrows{display:grid;gap:10px}
+.logrow{display:grid;grid-template-columns:76px 1fr 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.logrow h4{margin:2px 0 0;font:600 13.5px Unbounded,sans-serif;color:var(--t)}
+.logrow b{display:block;font:400 11.5px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--t);margin-bottom:3px}
+.logrow p{margin:0;font-size:14px;line-height:1.5}
+.logend{margin:12px 0 4px;font-size:14.5px}
+.logend b{color:var(--t)}
+@media (max-width:640px){.logrow{grid-template-columns:1fr;gap:8px}}
+.log{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.logtitle{margin:0 0 6px;font:600 16px Unbounded,sans-serif;color:var(--t)}
+.car .slide.photo{background:#f3e3ea}
+.car .slide.photo img{object-fit:cover}
+.car .slide.pic img{display:block}
+.item>.log{grid-column:1/-1;margin-top:0}
+.item>.log .logrows{grid-template-columns:repeat(3,1fr)}
+.item>.log .logrow{grid-template-columns:1fr;gap:8px;align-content:start}
+@media (max-width:820px){.item>.log .logrows{grid-template-columns:1fr}}
+.item>.widewire{grid-column:1/-1;margin-top:-6px}
 
 </style>
 </head>
@@ -216,16 +240,16 @@ th{text-align:left;font-weight:600;color:var(--ink)}th,td{padding:6px 10px 6px 0
 <section id="projects"><div class="head"><h2>Projects</h2><p>Things I built, wired, coded, and tested.</p></div>
 <!-- 6-DOF Robot -->
 <article class="item stop" id="robot" data-name="6-DOF Robot" style="--c:#f0a0b9;--t:#b23a63">
-<div class="media"><div class="frame clip car" role="region" aria-label="Robot videos"><div class="slide on"><video src="robot-sim.mp4" muted loop playsinline preload="metadata" aria-label="ROS 2 simulation: the robot arm follows my hand, tracked by camera"></video><span class="tag cap">ROS 2 simulation · hand tracking</span></div><div class="slide"><video src="robot-snap.mp4" muted loop playsinline preload="metadata" aria-label="ROS 2 simulation: the robot arm snaps toward a red target"></video><span class="tag cap">ROS 2 simulation · target snap</span></div><div class="slide"><video src="robot-pineapple.mp4" muted loop playsinline preload="metadata" aria-label="The real robot arm jabbing at a stuffed pineapple"></video><span class="tag cap">The real robot · live test</span></div><button class="arr prev" type="button" aria-label="Previous video"><span>‹</span></button><button class="arr nxt" type="button" aria-label="Next video"><span>›</span></button><span class="count"></span></div><figure class="polaroid"><img src="robot-build.jpg" alt="The real 6-DOF robot arm on my desk, wired to an ESP32 and a PCA9685 servo board" loading="lazy"/><figcaption>the real build ✦</figcaption></figure></div>
+<div class="media"><div class="frame clip car" role="region" aria-label="Robot videos"><div class="slide on pic photo"><img src="robot-build.jpg" alt="The real 6-DOF robot arm on my desk, wired to an ESP32 and a PCA9685 servo board"/><span class="tag cap">The real build</span></div><div class="slide pic"><a href="robot-wiring.png" target="_blank" rel="noopener" aria-label="Open the wiring diagram full size"><img src="robot-wiring.png" alt="Wiring diagram: laptop running ROS 2 Jazzy and OpenCV connects over USB to an ESP32, which talks I2C (SDA and SCL) to a PCA9685 driver; the PCA9685 sends PWM on channels 0 to 5 to the base, shoulder, elbow, wrist bend, wrist rotate and claw servos, powered by an external 6 V supply on its V+ rail" loading="lazy"/></a><span class="tag cap">How it’s wired ↗</span></div><div class="slide"><video src="robot-sim.mp4" muted loop playsinline preload="metadata" aria-label="ROS 2 simulation: the robot arm follows my hand, tracked by camera"></video><span class="tag cap">ROS 2 simulation · hand tracking</span></div><div class="slide"><video src="robot-snap.mp4" muted loop playsinline preload="metadata" aria-label="ROS 2 simulation: the robot arm snaps toward a red target"></video><span class="tag cap">ROS 2 simulation · target snap</span></div><div class="slide"><video src="robot-pineapple.mp4" muted loop playsinline preload="metadata" aria-label="The real robot arm jabbing at a stuffed pineapple"></video><span class="tag cap">The real robot · live test</span></div><div class="slide"><video src="pcb-ros.mp4" muted loop playsinline preload="metadata" aria-label="ROS 2 simulation of the arm inspecting a circuit board: missing parts are boxed in red and the arm moves to each one"></video><span class="tag cap">ROS 2 simulation · PCB inspection</span></div><button class="arr prev" type="button" aria-label="Previous video"><span>‹</span></button><button class="arr nxt" type="button" aria-label="Next video"><span>›</span></button><span class="count"></span></div></div>
 <div class="copy">
 <p class="kind">Personal project · ROS 2 + motor control</p>
 <h3>6-DOF Robot</h3>
 <p class="lead">A six-servo robot I designed, assembled, wired, and programmed on my own. One robot, three jobs.</p>
 <ul class="points"><li><b>Hand tracking:</b> follows my hand on camera to turn on a light switch.</li><li><b>Target response:</b> snaps its neck toward simulated threats.</li><li><b>PCB inspection:</b> positions a camera or probe over chips, solder joints, and connectors.</li></ul>
-<div class="stats"><div><strong>6</strong><span>servo joints</span></div><div><strong>~0.5 s</strong><span>to snap to a target</span></div><div><strong>~9 of 10</strong><span>hand-tracking tries work</span></div></div>
+<div class="stats"><div><strong>Sim first</strong><span>every motion tested in ROS 2 before the real arm</span></div><div><strong>2 joints down</strong><span>still strikes, with jobs remapped in firmware</span></div><div><strong>I²C</strong><span>ESP32 drives six servos through a PCA9685</span></div></div>
 <ul class="chips"><li>ROS 2 Jazzy</li><li>ESP32</li><li>PCA9685</li><li>OpenCV</li><li>Inverse kinematics</li><li>C/C++</li><li>Linux</li></ul>
-<details><summary>See how it’s wired</summary><div class="flow"><div><b>See</b><span>USB camera</span><span>OpenCV detection</span></div><div><b>Plan</b><span>ROS 2 Jazzy</span><span>Inverse kinematics</span></div><div><b>Control</b><span>ESP32 DevKit</span><span>Joint commands</span></div><div><b>Move</b><span>PCA9685</span><span>6 servos</span></div></div><div class="tablewrap"><table><thead><tr><th>From</th><th>Connection</th><th>To</th></tr></thead><tbody><tr><td>Laptop / ROS 2</td><td class="m">Command link</td><td>ESP32</td></tr><tr><td>ESP32</td><td class="m">SDA + SCL / I²C</td><td>PCA9685</td></tr><tr><td>PCA9685</td><td class="m">PWM channels 0-5</td><td>Six servos</td></tr><tr><td>External 6 V supply</td><td class="m">V+ rail</td><td>Servo power</td></tr></tbody></table></div></details>
-</div></article>
+
+</div><section class="log"><h4 class="logtitle">Build log: what broke and how I adapted</h4><p class="logintro">Going from assembled to moving didn’t go to plan, and working around that was most of the engineering.</p><div class="logrows"><div class="logrow"><h4>Shoulder</h4><div><b>Broke</b><p>The servo horn was mounted about 90° off, so at center the arm drove into its own base. Even after a software fix, one MG996R couldn’t hold the arm up at full reach.</p></div><div><b>Fix</b><p>Stepped it through positions to find the range it can really handle, locked that range in firmware, and propped the upper arm so it never carries the full load.</p></div></div><div class="logrow"><h4>Elbow</h4><div><b>Broke</b><p>The servo mount came loose mid-test and needs replacing.</p></div><div><b>Fix</b><p>Fixed the elbow straight and moved its job to the wrist bend, which became the “neck” that drives the strike.</p></div></div><div class="logrow"><h4>Wrist</h4><div><b>Broke</b><p>Both wrist joints sat off from straight, and the wrist rotate buzzed against its stop.</p></div><div><b>Fix</b><p>Found each joint’s true straight position and corrected it in code instead of taking the arm apart. Backed the rotate off its stop, keeping just enough twist to turn the claw sideways into a mouth.</p></div></div></div><p class="logend"><b>Result:</b> with two of six joints out of action, the arm still does what I built it to do. It rears back, strikes twice, then opens its mouth and bites, knocking the target over.</p></section><div class="widewire"><details><summary>See how it’s wired</summary><div class="flow"><div><b>See</b><span>USB camera</span><span>OpenCV detection</span></div><div><b>Plan</b><span>ROS 2 Jazzy</span><span>Inverse kinematics</span></div><div><b>Control</b><span>ESP32 DevKit</span><span>Joint commands</span></div><div><b>Move</b><span>PCA9685</span><span>6 servos</span></div></div><div class="tablewrap"><table><thead><tr><th>From</th><th>Connection</th><th>To</th></tr></thead><tbody><tr><td>Laptop / ROS 2</td><td class="m">Command link</td><td>ESP32</td></tr><tr><td>ESP32</td><td class="m">SDA + SCL / I²C</td><td>PCA9685</td></tr><tr><td>PCA9685</td><td class="m">PWM channels 0-5</td><td>Six servos</td></tr><tr><td>External 6 V supply</td><td class="m">V+ rail</td><td>Servo power</td></tr></tbody></table></div></details></div></article>
 <!-- Iron Man Helmet -->
 <article class="item stop" id="helmet" data-name="Iron Man Helmet" style="--c:#f4cf72;--t:#8a5f00">
 <div class="media"><div class="frame duo"><img src="ironman-helmet-assembled.jpeg" alt="Assembled white Iron Man helmet with an ultrasonic sensor below the faceplate"/><img src="ironman-helmet.jpeg" alt="Iron Man helmet connected to a breadboard, wiring, and servo motors"/><video data-optional src="ironman.mp4" muted loop playsinline preload="metadata" aria-label="Iron Man helmet demo"></video></div></div>
